@@ -8,18 +8,21 @@ import { $, $$, av, bus, compose, esc, go } from '../ui.js'
 import { openMember } from '../member.js'
 import { pyramid } from '../pyramid.js'
 
+const ROWS = 10 // 100 triangles; each stands for CAP / 100 people
+
 export default function today(v) {
-  const N = D.HOURS.indexOf(Math.floor(D.clock.h))
-  v.innerHTML = `<div class="g-top"><section class="card now"><div class="now-t"><p class="now-l">داخل النادي</p><p class="now-n num"><b data-in>0</b><span>من ${D.CAP}</span></p><p class="now-w" data-w></p><p class="now-k">كل مثلّث شخص. يُضاء عند الدخول، وينطفئ عند الخروج.</p></div><div class="now-p">${pyramid(7)}</div></section>
+  const per = Math.round(D.CAP / (ROWS * ROWS)), N = D.HOURS.indexOf(Math.floor(D.clock.h))
+  v.innerHTML = `<div class="g-top"><section class="card now"><div class="now-t"><p class="now-l">داخل النادي</p><p class="now-n num"><b data-in>0</b><span>من ${D.CAP}</span></p><p class="now-w" data-w></p><p class="now-k">كل مثلّث ${per} أشخاص. يُضاء حين يدخلون، وينطفئ حين يخرجون.</p></div><div class="now-p">${pyramid(ROWS)}</div></section>
     <section class="card feed"><header><h2>الباب الآن</h2><span class="live"><i></i>مباشر</span></header><ol data-feed></ol></section></div>
     <div class="tiles" data-tiles></div><div class="g-2 wide-r" data-a></div><div class="g-2" data-b></div>`
-  // ── the pyramid: people light it from the ground up ──
-  const tri = $$('.py', v).reverse(), seats = new Map(); let free = tri.map((_, i) => i)
+  // ── the pyramid: people light it from the ground up, one triangle per few people ──
+  const tri = $$('.py', v).reverse(); let lit = 0
   const word = (n) => { const p = n / D.CAP; return p < 0.4 ? 'هادئ، وقت مناسب للصيانة' : p < 0.75 ? 'متوسط، الأجهزة متاحة' : 'قريب من الذروة' }
   function people(first) {
-    const now = new Set(D.inside()); for (const [e, i] of seats) if (!now.has(e)) { seats.delete(e); free.unshift(i); free.sort((a, b) => a - b); gsap.to(tri[i], { '--k': 0, duration: 0.8 }) }
-    let o = 0; for (const e of now) if (!seats.has(e) && free.length) { const i = free.shift(); seats.set(e, i); still ? tri[i].style.setProperty('--k', 1) : first ? gsap.to(tri[i], { '--k': 1, duration: 0.4, delay: 0.25 + o++ * 0.022 }) : gsap.fromTo(tri[i], { '--k': 2.6 }, { '--k': 1, duration: 1.6, ease: 'power2.out' }) }
-    count($('[data-in]', v), now.size); $('[data-w]', v).textContent = word(now.size)
+    const n = D.inside().length, want = Math.min(tri.length, Math.round(n / per))
+    if (want < lit) tri.slice(want, lit).forEach((t) => (still ? t.style.setProperty('--k', 0) : gsap.to(t, { '--k': 0, duration: 0.8 })))
+    tri.slice(lit, want).forEach((t, o) => (still ? t.style.setProperty('--k', 1) : first ? gsap.to(t, { '--k': 1, duration: 0.4, delay: 0.25 + o * 0.012 }) : gsap.fromTo(t, { '--k': 2.6 }, { '--k': 1, duration: 1.6, ease: 'power2.out' })))
+    lit = want; count($('[data-in]', v), n); $('[data-w]', v).textContent = word(n)
   }
   // ── the door ──
   const feed = $('[data-feed]', v), row = (e) => `<li><button type="button" data-m="${e.m.id}">${av(e.m)}<span><b>${esc(e.m.name)}</b><small>${e.m.left <= 3 ? `<em>${icon('cl', 13, 2.4)}اشتراكه ${D.leftAr(e.m.left)}</em>` : `${visitsAr(D.month(e.m))} هذا الشهر`}</small></span><time>${D.hhmm(e.at)}</time></button></li>`
@@ -27,7 +30,7 @@ export default function today(v) {
   // ── tiles ──
   const last = D.history.slice(0, 14).reverse().map((d) => d.n), same = D.history[6].n, seatsToday = () => D.todays().reduce((s, c) => s + c.cap - c.free, 0)
   const tile = (k, t, n, note, s, to) => `<button type="button" class="card tile" data-to="${to}"><span>${t}</span><b class="num" data-n="${k}">0</b><small>${note}</small>${s ? spark(s) : ''}</button>`
-  $('[data-tiles]', v).innerHTML = tile('in', 'دخول اليوم', 0, `${same} في مثل هذا اليوم من الأسبوع الماضي`, last, 'reports') + tile('act', 'أعضاء نشطون', 0, `${D.active().filter((m) => m.joined <= 30).length} جدد هذا الشهر`, [371, 378, 380, 388, 392, 391, 399, 405, 409, 412], 'members') + tile('bk', 'حجوزات حصص اليوم', 0, `في ${D.todays().length} حصص`, [38, 41, 36, 44, 47, 43, 49, 52], 'classes') + tile('ex', 'تنتهي خلال أسبوع', 0, 'ذكّرهم قبل أن ينقطعوا', null, 'plans')
+  $('[data-tiles]', v).innerHTML = tile('in', 'دخول اليوم', 0, `${same} في مثل هذا اليوم من الأسبوع الماضي`, last, 'reports') + tile('act', 'أعضاء نشطون', 0, `${D.active().filter((m) => m.joined <= 30).length} جدد هذا الشهر`, [371, 378, 380, 388, 392, 391, 399, 405, 409, 412].map((x) => Math.round((x * D.PAID_N) / 412)), 'members') + tile('bk', 'حجوزات حصص اليوم', 0, `في ${D.todays().length} حصص`, [38, 41, 36, 44, 47, 43, 49, 52], 'classes') + tile('ex', 'تنتهي خلال أسبوع', 0, 'ذكّرهم قبل أن ينقطعوا', null, 'plans')
   const tiles = () => { const o = { in: D.entries.length, act: D.active().length, bk: seatsToday(), ex: D.expiring().length }; $$('[data-n]', v).forEach((b) => count(b, o[b.dataset.n])) }
   // ── hour by hour ──
   const avg = D.average(), data = () => D.hourly().map((n, i) => ({ label: hour(D.HOURS[i]), v: n, ref: avg[i] }))
