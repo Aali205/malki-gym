@@ -16,7 +16,9 @@
 import { GYM } from './src/shared/config.js'
 
 const DEMO = process.env.DEMO === '1'
-const BADGE = `<p lang="ar" dir="rtl" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;margin:0;padding:8px 16px;border-radius:999px;background:rgba(10,14,21,.82);color:#eaf2f8;font:600 13px/1.4 system-ui,sans-serif;pointer-events:none">نسخة تجريبية للعرض، وليست موقع النادي الرسمي</p>`
+// On phones it sits above the dashboard's bottom tab bar, centred.
+const BADGE = `<style>.demo-badge{position:fixed;left:16px;bottom:16px;z-index:2147483647;margin:0;padding:8px 16px;border-radius:999px;background:rgba(10,14,21,.82);color:#eaf2f8;font:600 13px/1.4 system-ui,sans-serif;pointer-events:none;white-space:nowrap}@media (max-width:900px){.demo-badge{left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));font-size:11px;padding:6px 12px}}</style>
+<p class="demo-badge" lang="ar" dir="rtl">نسخة تجريبية للعرض، وليست موقع النادي الرسمي</p>`
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const hh = (h) => `${String(h).padStart(2, '0')}:00`
