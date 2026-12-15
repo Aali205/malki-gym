@@ -1,0 +1,46 @@
+@import '@fontsource-variable/alexandria';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-700.css';
+
+:root {
+  /* taken from the building: night sky, steel, ice light, blue neon */
+  --ink: #0a0e15;
+  --steel-9: #111824;
+  --steel-8: #1a2331;
+  --steel-7: #263244;
+  --ice: #edf3f7;
+  --sky: #8fc3da;
+  --blue: #3b4dff;
+  --amber: #ffb454;
+  --ok: #58d6a4;
+  --wa: #12855a;
+  --text-d: #eaf2f8;
+  --mute-d: #9fb1c3;
+  --line-d: rgba(160, 195, 225, .16);
+  --text-l: #101824;
+  --mute-l: #53647a;
+  --line-l: #d6e2ea;
+  --head: 'Alexandria Variable', Tahoma, sans-serif;
+  --body: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  --out: cubic-bezier(.16, 1, .3, 1);
+  --inout: cubic-bezier(.65, 0, .35, 1);
+}
+*, *::before, *::after { box-sizing: border-box }
+* { margin: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { font: 500 1rem/1.65 var(--body); -webkit-font-smoothing: antialiased }
+h1, h2, h3, h4, .hd { font-family: var(--head); line-height: 1.3; text-wrap: balance }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0; padding: 0 }
+a { color: inherit; text-decoration: none }
+img, svg, canvas { display: block }
+ul, ol { list-style: none; padding: 0 }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px }
+.num { font-family: var(--head); font-variant-numeric: lining-nums }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }

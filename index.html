@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>نادي المالكي الرياضي، دمشق | Malki Gym</title>
+  <meta name="description" content="نادي رياضي في المالكي، دمشق: حديد ودراجات وبيلاتس وفنون قتالية وكروس فت في نادٍ واحد، تحت الهرم. شاهد الحصص واحجز زيارتك الأولى.">
+  <meta name="theme-color" content="#0a0e15">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/site/site.css">
+</head>
+<body class="intro-on">
+  <a class="skip" href="#classes">انتقل إلى الحصص</a>
+
+  <div id="intro" class="intro" aria-label="مقدمة نادي المالكي">
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro-sign" aria-hidden="true">
+      <svg class="intro-name"></svg>
+      <p class="intro-latin" dir="ltr">MALKI GYM</p>
+    </div>
+    <button class="intro-skip" type="button">تخطّي المقدمة</button>
+  </div>
+
+  <header class="nav" data-theme="dark">
+    <a href="#under" class="nav-logo" data-logo></a>
+    <nav aria-label="الأقسام">
+      <a href="#classes">الحصص</a>
+      <a href="#bikes">دراجتك</a>
+      <a href="#qasioun">تحدّي قاسيون</a>
+      <a href="#plans">الاشتراكات</a>
+      <a href="#visit">زورنا</a>
+    </nav>
+    <a class="btn sm" href="#pass">بطاقة العضو</a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-label="القائمة" data-icon="menu"></button>
+  </header>
+
+  <main>
+    <!-- 1. Above, then under the pyramid -->
+    <section id="under" data-theme="dark">
+      <div class="stage">
+        <canvas id="world" aria-hidden="true"></canvas>
+        <div class="shade" aria-hidden="true"></div>
+
+        <div class="hero">
+          <p class="state" data-status></p>
+          <h1><span class="ln"><span>قوّتك تبدأ</span></span> <span class="ln"><span>من تحت الهرم</span></span></h1>
+          <p class="lede">حديد ودراجات وبيلاتس وفنون قتالية، في نادٍ واحد في قلب المالكي.</p>
+          <div class="acts">
+            <button class="btn lg" type="button" data-book>احجز زيارتك الأولى</button>
+            <a class="btn lg ghost" data-wa="مرحباً، أود زيارة نادي المالكي." target="_blank" rel="noopener"><span data-icon="wa"></span>واتساب</a>
+          </div>
+        </div>
+        <ul class="strip" data-strip></ul>
+
+        <div class="floors" data-floors></div>
+        <nav class="lift" aria-label="أقسام النادي تحت الهرم" data-lift></nav>
+        <div class="wipe" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 2. Timetable -->
+    <section id="classes" data-theme="light">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 data-lines>حصص هذا الأسبوع</h2>
+          <div class="chips" role="group" aria-label="تصفية الحصص" data-filters></div>
+        </div>
+        <div class="week">
+          <div class="grid" data-grid></div>
+          <aside class="detail" aria-live="polite" data-detail></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Pick your bike -->
+    <section id="bikes" data-theme="dark">
+      <div class="wrap bikes">
+        <div class="bikes-copy">
+          <h2 data-lines>اختر دراجتك كما تختار مقعدك في السينما</h2>
+          <p class="lede">قريبة من المدرّب أو في الصف الأخير. احجزها من موبايلك، وتبقى لك حتى بداية الحصة.</p>
+          <div class="chips" role="group" aria-label="موعد الحصة" data-rides></div>
+          <div class="pick" aria-live="polite" data-pick></div>
+        </div>
+        <div class="studio" data-studio></div>
+      </div>
+    </section>
+
+    <!-- 4. Qasioun -->
+    <section id="qasioun" data-theme="dark">
+      <div class="q-stage">
+        <div class="q-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="q-art" data-qart></div>
+        <div class="q-copy">
+          <h2 data-lines>كل زيارة ترفعك<br>50 متراً على قاسيون</h2>
+          <p>امسح بطاقتك عند الباب، ويصعد اسمك درجة على الجبل المطلّ على دمشق.</p>
+        </div>
+        <div class="q-read" aria-hidden="true">
+          <p class="num"><b data-alt>0</b> م</p>
+          <p data-visits></p>
+        </div>
+        <div class="q-teams">
+          <h3>فريقان، وجبل واحد</h3>
+          <div data-teams></div>
+          <p class="fine">أسماء الجوائز ونتائج الفرق هنا للعرض، والنادي يحدّدها.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Member pass -->
+    <section id="pass" data-theme="light">
+      <div class="wrap pass">
+        <div class="pass-copy">
+          <h2 data-lines>بطاقتك في جيبك، حتى لو انقطع الإنترنت</h2>
+          <p class="lede">يُحفظ الرمز على موبايلك ويقرؤه الباب دون اتصال. جرّب بنفسك:</p>
+          <div class="toggles">
+            <label class="tog"><span data-icon="wf"></span><span><b>اقطع الإنترنت</b><small data-net>الموبايل متصل</small></span><input type="checkbox" role="switch" data-offline><i></i></label>
+            <div class="tog freeze">
+              <span data-icon="sn"></span>
+              <span><b><label for="fz">جمّد الاشتراك</label></b><small data-fz>اسحب لتختار مدة السفر أو الامتحانات</small></span>
+              <input id="fz" type="range" min="0" max="30" value="0" data-freeze>
+            </div>
+          </div>
+        </div>
+        <div class="pass-scene" data-pass></div>
+      </div>
+    </section>
+
+    <!-- 6. Plans -->
+    <section id="plans" data-theme="light">
+      <div class="wrap">
+        <h2 data-lines>ثلاثة اشتراكات، بلا تعقيد</h2>
+        <ul class="plans" data-plans></ul>
+      </div>
+    </section>
+
+    <!-- 7. Visit -->
+    <section id="visit" data-theme="dark">
+      <div class="wrap visit">
+        <div>
+          <h2 data-lines>متى يكون النادي هادئاً؟</h2>
+          <p class="lede" data-crowdline></p>
+          <div class="chips" role="group" aria-label="اليوم" data-crowd-days></div>
+          <div class="crowd" data-crowd></div>
+        </div>
+        <div class="where">
+          <h3>ساعات الدوام</h3>
+          <dl data-hours></dl>
+          <a class="btn ghost" data-maps target="_blank" rel="noopener"><span data-icon="pin"></span>افتح الموقع على الخريطة</a>
+        </div>
+      </div>
+
+      <div class="close">
+        <svg class="close-tri" viewBox="0 0 1200 560" aria-hidden="true" data-close></svg>
+        <div class="close-in">
+          <h2>زيارتك الأولى علينا أن نرتّبها</h2>
+          <button class="btn lg" type="button" data-book>احجز زيارتك الأولى</button>
+        </div>
+      </div>
+      <footer class="wrap foot">
+        <span data-logo></span>
+        <p>المالكي، دمشق</p>
+        <a data-ig target="_blank" rel="noopener">إنستغرام</a>
+        <a data-fb target="_blank" rel="noopener">فيسبوك</a>
+        <a href="./dashboard.html">لوحة الإدارة</a>
+        <p class="fine">نسخة عرض: أسماء المدرّبين والمواعيد والأرقام توضيحية.</p>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="book" aria-labelledby="book-t"></dialog>
+  <script type="module" src="/src/site/main.js"></script>
+</body>
+</html>

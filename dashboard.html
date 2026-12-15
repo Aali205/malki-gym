@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة الإدارة، نادي المالكي</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/dash/dash.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('malki.mode')||'light'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#view">انتقل إلى المحتوى</a>
+<aside class="side" data-side></aside>
+<div class="main">
+  <header class="bar" data-bar></header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<dialog class="drawer" id="drawer" aria-label="ملف العضو"></dialog>
+<dialog class="pop" id="pop" aria-labelledby="pop-t"></dialog>
+<dialog class="pal" id="pal" aria-label="بحث سريع"></dialog>
+<div class="door" id="door" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/src/dash/main.js"></script>
+</body>
+</html>
