@@ -73,14 +73,14 @@ export function playIntro(root, { worldReady, onHandoff }) {
       seg(a, b)
       if (p < 1) { // the welding point
         ctx.globalAlpha = S.ink; const r = (heavy ? 22 : 9) * u, g = ctx.createRadialGradient(...b, 0, ...b, r)
-        g.addColorStop(0, '#fff'); g.addColorStop(0.18, 'rgba(160,205,255,.9)'); g.addColorStop(1, 'rgba(59,77,255,0)')
+        g.addColorStop(0, '#fff'); g.addColorStop(0.18, 'rgba(160,205,255,.9)'); g.addColorStop(1, 'rgba(31,85,255,0)')
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(...b, r, 0, 7); ctx.fill()
       }
     }
     if (S.neon > 0.01) { // tube along the base
       ctx.save(); ctx.globalCompositeOperation = 'lighter'
       const q = CORNERS.map((c) => at([c[0], -0.09, c[2]]))
-      for (const [w, c] of [[26, 'rgba(40,60,255,.10)'], [12, 'rgba(50,70,255,.28)'], [4, '#4d5eff'], [1.4, '#dfe4ff']]) {
+      for (const [w, c] of [[26, 'rgba(25,70,240,.10)'], [12, 'rgba(31,85,255,.28)'], [4, '#3f6dff'], [1.4, '#dfe8ff']]) {
         ctx.lineWidth = w * u; ctx.strokeStyle = c; ctx.globalAlpha = S.ink * S.neon
         seg(q[0], q[1]); ctx.globalAlpha *= 0.55; seg(q[1], q[2]); seg(q[2], q[3]); seg(q[3], q[0])
       }

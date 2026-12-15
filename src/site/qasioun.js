@@ -8,7 +8,7 @@ import { hash, visitsAr } from '../shared/data.js'
 const TOP = 1150
 const ROUTE = [[560, 905], [760, 852], [1010, 806], [1066, 748], [900, 702], [660, 664], [598, 612], [722, 566], [930, 532], [968, 482], [850, 446], [716, 416], [704, 370], [790, 336], [862, 300], [838, 254], [800, 204]]
 const STOPS = [[250, 'قهوة من كافيه النادي', -1], [600, 'حصة مجانية لصديق', 1], [TOP, innerWidth < 860 ? 'القمة' : 'القمة، واسمك على هرم القوة', 1]]
-const TEAMS = [['فريق الصباح', '28 عضواً', 78, '#ffb454'], ['فريق المساء', '41 عضواً', 66, '#5b6bff']]
+const TEAMS = [['فريق الصباح', '28 عضواً', 78, '#ffb454'], ['فريق المساء', '41 عضواً', 66, '#5b86ff']]
 
 const spline = (p) => p.slice(1).reduce((d, b, i) => {
   const a = p[i], z = p[i - 1] ?? a, n = p[i + 2] ?? b, f = (v) => v.toFixed(1)
@@ -37,7 +37,7 @@ function art() {
       <path class="route" d="${d}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
       ${STOPS.map(([m, t, side], i) => `<g class="stn" data-m="${m}" data-side="${side}"><circle r="8" fill="#ffb454" stroke="#16235a" stroke-width="4"/><g class="tag"><rect rx="17" height="42"/><text text-anchor="middle" direction="rtl">${t}</text></g></g>`).join('')}
       <g class="flag" transform="translate(800 200)"><path d="M0 0V-66" stroke="#ffb454" stroke-width="5" stroke-linecap="round"/><path class="cloth" d="M3 -64L52 -48 3 -30z" fill="#ffb454"/></g>
-      <g class="me"><circle r="46" fill="#3b4dff" opacity=".3"/><circle r="25" fill="#3b4dff" stroke="#fff" stroke-width="5"/><path d="M0 -11L11 9H-11z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+      <g class="me"><circle r="46" fill="#1f4fe0" opacity=".3"/><circle r="25" fill="#1f4fe0" stroke="#fff" stroke-width="5"/><path d="M0 -11L11 9H-11z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
     </g></svg>`
 }
 

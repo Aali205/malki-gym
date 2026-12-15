@@ -37,7 +37,7 @@ export async function createWorld(canvas) {
   const chrome = std(0xd4dde6, 1, 0.2, 0.72), wall = std(0x080c15, 0.2, 0.85, 0.15)
   const ball = new T.MeshPhysicalMaterial({ color: 0x7fb9d3, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.6 })
   const glow = (c, k) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })
-  const neon = glow(0x2b3cff, 2.6), neonS = glow(0x8ecdf0, 1.5), neonBase = neon.clone()
+  const neon = glow(0x1f55ff, 2.6), neonS = glow(0x8ecdf0, 1.5), neonBase = neon.clone()
   // a mirrored copy of each material that is only drawn where a floor has marked the stencil
   const mirrored = new Map()
   const mirrorMat = (m, ref) => {
@@ -219,9 +219,9 @@ export async function createWorld(canvas) {
   // ── light: one small rig that travels with the camera ──
   const rig = new T.Group(); scene.add(rig)
   const key = new T.SpotLight(0xe8f0ff, 62, 40, 0.55, 0.8); key.position.set(4, 9, 10); rig.add(key, key.target)
-  const rim = new T.PointLight(0x3346ff, 100, 22); rig.add(rim)
+  const rim = new T.PointLight(0x2a5cff, 100, 22); rig.add(rim)
   const rim2 = new T.PointLight(0x8fd0f2, 26, 22); rig.add(rim2)
-  const deep = new T.PointLight(0x4455ff, 60, 24); deep.position.set(0, -4, 0); scene.add(deep)
+  const deep = new T.PointLight(0x3d6bff, 60, 24); deep.position.set(0, -4, 0); scene.add(deep)
 
   const rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, stencilBuffer: true })
   const comp = new EffectComposer(r, rt); comp.addPass(new RenderPass(scene, cam))

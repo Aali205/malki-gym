@@ -1,7 +1,7 @@
 @import '../shared/tokens.css';
 
-:root { --bg: #e6eef3; --card: #fff; --tx: #101824; --mu: #53647a; --ln: #dbe5ec; --soft: #eef4f8; --c1: #3b4dff; --c2: #c9770a; --c3: #1c8fb5; --col: #aebdf0; --ref: #40526a; --rock: #dde7f0; --rock2: #cfdce8; --side: #101824; --good: #0c6b49; --good-b: #dcf3e8; --hot: #8f4b00; --hot-b: #ffeed6; --bad: #a3261d; --bad-b: #fde4e1; --cold: #1d5f7d; --cold-b: #dceff7; color-scheme: light }
-[data-mode=dark] { --bg: #0a0e15; --card: #111824; --tx: #eaf2f8; --mu: #9fb1c3; --ln: #243144; --soft: #1a2331; --c1: #6b79ff; --c2: #d08a2c; --c3: #2f9fc4; --col: #35437a; --ref: #c3d2df; --rock: #1b2638; --rock2: #151e2d; --side: #05080d; --good: #62d9aa; --good-b: #12352b; --hot: #ffbd6e; --hot-b: #3a2a14; --bad: #ff9d94; --bad-b: #3d1b1b; --cold: #8fd0ea; --cold-b: #15303f; color-scheme: dark }
+:root { --bg: #e6eef3; --card: #fff; --tx: #101824; --mu: #53647a; --ln: #dbe5ec; --soft: #eef4f8; --c1: #1f4fe0; --c2: #c9770a; --c3: #1c8fb5; --col: #aebdf0; --ref: #40526a; --rock: #dde7f0; --rock2: #cfdce8; --side: #101824; --good: #0c6b49; --good-b: #dcf3e8; --hot: #8f4b00; --hot-b: #ffeed6; --bad: #a3261d; --bad-b: #fde4e1; --cold: #1d5f7d; --cold-b: #dceff7; color-scheme: light }
+[data-mode=dark] { --bg: #0a0e15; --card: #111824; --tx: #eaf2f8; --mu: #9fb1c3; --ln: #243144; --soft: #1a2331; --c1: #5b86ff; --c2: #d08a2c; --c3: #2f9fc4; --col: #35437a; --ref: #c3d2df; --rock: #1b2638; --rock2: #151e2d; --side: #05080d; --good: #62d9aa; --good-b: #12352b; --hot: #ffbd6e; --hot-b: #3a2a14; --bad: #ff9d94; --bad-b: #3d1b1b; --cold: #8fd0ea; --cold-b: #15303f; color-scheme: dark }
 html { background: var(--bg); scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--mu) 45%, transparent) transparent }
 html:has(dialog[open]) { overflow: hidden }
 html:has(.door:not([hidden])) { background: #0a0e15 }
@@ -43,7 +43,7 @@ kbd { font: 500 .78rem var(--body); direction: ltr; background: var(--soft); bor
 .ic:hover { background: var(--soft) }
 .bell i:not([hidden]) { position: absolute; top: -.3rem; inset-inline-start: -.3rem; min-width: 1.35rem; height: 1.35rem; border-radius: 99px; background: var(--blue); color: #fff; font: 600 .78rem/1.35rem var(--head); text-align: center }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; height: 2.9rem; padding: 0 1.15rem; border-radius: 14px; background: var(--blue); color: #fff; font: 600 .95rem var(--head); white-space: nowrap; transition: background .2s, transform .2s }
-.btn:hover { background: #5160ff }
+.btn:hover { background: #3563f0 }
 .btn:active { transform: scale(.97) }
 .btn.sm { height: 2.4rem; padding: 0 .85rem; font-size: .86rem; border-radius: 12px }
 .btn.lg { height: 3.8rem; padding: 0 1.8rem; font-size: 1.1rem; border-radius: 18px }
@@ -105,7 +105,7 @@ kbd { font: 500 .78rem var(--body); direction: ltr; background: var(--soft); bor
 .warnline { color: var(--hot); background: var(--hot-b); border-radius: 14px; padding: .6rem 1rem; font-weight: 600; font-size: .92rem }
 
 /* now */
-.now { background: radial-gradient(60% 90% at 26% 105%, rgba(59, 77, 255, .5), transparent 70%), #0a0e15; color: var(--text-d); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; gap: 1rem; padding: 1.5rem 1.8rem; overflow: hidden }
+.now { background: radial-gradient(60% 90% at 26% 105%, rgba(31, 85, 255, .5), transparent 70%), #0a0e15; color: var(--text-d); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; gap: 1rem; padding: 1.5rem 1.8rem; overflow: hidden }
 .now-l { font: 600 1.15rem var(--head) }
 .now-n { display: flex; align-items: baseline; gap: .7rem; line-height: 1.15 }
 .now-n b { font-size: clamp(4rem, 8vw, 7rem); font-weight: 700 }
@@ -113,9 +113,9 @@ kbd { font: 500 .78rem var(--body); direction: ltr; background: var(--soft); bor
 .now-w { font-weight: 600; font-size: 1.08rem; color: var(--sky) }
 .now-k { color: var(--mute-d); font-size: .9rem; margin-top: .8rem; max-width: 21em }
 .pyr { width: 100%; max-height: 22rem; overflow: visible }
-.py { --k: 0; fill: color-mix(in oklab, #1a2331, #7c8bff calc(min(var(--k), 1) * 100%)); stroke: rgba(160, 195, 225, .18); stroke-width: 1; filter: brightness(calc(1 + max(var(--k) - 1, 0))) }
+.py { --k: 0; fill: color-mix(in oklab, #1a2331, #6b95ff calc(min(var(--k), 1) * 100%)); stroke: rgba(160, 195, 225, .18); stroke-width: 1; filter: brightness(calc(1 + max(var(--k) - 1, 0))) }
 .pyr-f { fill: none; stroke: #8fa5bd; stroke-width: 2; stroke-linejoin: round }
-.pyr-n { stroke: #6b7bff; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 8px #3b4dff) drop-shadow(0 0 22px #3b4dff) }
+.pyr-n { stroke: #5b86ff; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 8px #1f4fe0) drop-shadow(0 0 22px #1f4fe0) }
 .feed { overflow: hidden }
 .live { display: inline-flex; align-items: center; gap: .5rem; color: var(--good); font-weight: 600; font-size: .92rem }
 .feed ol { display: grid }
@@ -270,7 +270,7 @@ text.ax[text-anchor=middle] { direction: rtl }
 .tiers button { flex: 0 1 6.4rem; min-width: 0; display: grid; justify-items: center; gap: .1rem; padding: .7rem .3rem .6rem; border-radius: 16px; background: var(--soft); line-height: 1.5 }
 .tiers button:hover { background: var(--ln) }
 .tiers > div:first-child button { background: var(--blue); color: #fff; flex-basis: 8rem }
-.tiers > div:first-child small { color: #dfe4ff }
+.tiers > div:first-child small { color: #dfe8ff }
 .tiers small { color: var(--mu); font-size: .88rem }
 .race { display: grid; gap: 1.1rem }
 .race p { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .4rem }
@@ -383,7 +383,7 @@ dialog::backdrop { background: rgba(6, 9, 16, .55); backdrop-filter: blur(3px) }
 .toast p { color: #b9c9d8; font-size: .92rem }
 
 /* door */
-.door { --d: #6b7bff; position: fixed; inset: 0; z-index: 80; background: radial-gradient(70% 60% at 50% 70%, color-mix(in oklab, var(--d) 38%, transparent), transparent 70%), #0a0e15; color: var(--text-d); display: grid; justify-items: center; align-content: center; gap: 1.6rem; padding: 1.5rem; text-align: center; transition: --d .4s }
+.door { --d: #5b86ff; position: fixed; inset: 0; z-index: 80; background: radial-gradient(70% 60% at 50% 70%, color-mix(in oklab, var(--d) 38%, transparent), transparent 70%), #0a0e15; color: var(--text-d); display: grid; justify-items: center; align-content: center; gap: 1.6rem; padding: 1.5rem; text-align: center; transition: --d .4s }
 .door[hidden] { display: none }
 .door[data-s=yes] { --d: #37c48e }
 .door[data-s=soon] { --d: #ffb454 }

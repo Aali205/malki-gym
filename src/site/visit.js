@@ -36,7 +36,7 @@ export function visit({ onBook, still }) {
   const A = [600, 14], L = [40, 552], R = [1160, 552], mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n = 10, lines = []
   for (let k = 1; k < n; k++) { const t = k / n, s = mix(L, R, t); lines.push([s, mix(A, R, t)], [s, mix(L, A, t)]) }
   const svg = $('[data-close]')
-  svg.innerHTML = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${lines.map(([a, b]) => `<path class="cl" pathLength="1" d="M${a}L${b}" stroke="#5d74a8" stroke-width="2"/>`).join('')}<path class="cl" pathLength="1" d="M${L}L${A}L${R}z" stroke="#c9d8ea" stroke-width="5"/><path class="cn" d="M${L[0]} 557H${R[0]}" stroke="#5b6bff" stroke-width="5" style="filter:drop-shadow(0 0 10px #3b4dff) drop-shadow(0 0 34px #3b4dff)"/></g>`
+  svg.innerHTML = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${lines.map(([a, b]) => `<path class="cl" pathLength="1" d="M${a}L${b}" stroke="#5d74a8" stroke-width="2"/>`).join('')}<path class="cl" pathLength="1" d="M${L}L${A}L${R}z" stroke="#c9d8ea" stroke-width="5"/><path class="cn" d="M${L[0]} 557H${R[0]}" stroke="#5b86ff" stroke-width="5" style="filter:drop-shadow(0 0 10px #1f4fe0) drop-shadow(0 0 34px #1f4fe0)"/></g>`
   if (!still) {
     gsap.set('.cl', { strokeDasharray: 1, strokeDashoffset: 1 })
     gsap.timeline({ scrollTrigger: { trigger: '.close', start: 'top 85%', end: 'bottom 96%', scrub: 0.5 } }).to('.cl', { strokeDashoffset: 0, stagger: 0.04, duration: 1, ease: 'none' }).from('.cn', { opacity: 0, duration: 0.3 })

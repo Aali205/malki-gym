@@ -4,7 +4,7 @@ export const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأ
 export const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول']
 
 export const KINDS = {
-  cycle: { name: 'دراجات داخلية', short: 'دراجات', bg: '#3b4dff', fg: '#fff', cap: 24, mins: 45, img: 'cycle.jpg' },
+  cycle: { name: 'دراجات داخلية', short: 'دراجات', bg: '#1f4fe0', fg: '#fff', cap: 24, mins: 45, img: 'cycle.jpg' },
   strength: { name: 'قوة وحديد', short: 'حديد', bg: '#101824', fg: '#fff', cap: 16, mins: 60, img: 'strength.jpg' },
   pilates: { name: 'بيلاتس', short: 'بيلاتس', bg: '#8fc3da', fg: '#0a0e15', cap: 14, mins: 50, img: 'pilates.jpg' },
   combat: { name: 'فنون قتالية', short: 'قتالية', bg: '#ffc27a', fg: '#101824', cap: 18, mins: 60, img: 'bag.jpg' },

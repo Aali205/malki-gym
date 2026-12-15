@@ -41,5 +41,5 @@ export const icon = (name, size = 20, width = 1.8) =>
 
 /** The pyramid mark. Colours come from CSS: currentColor for the lattice, --mark for the frame. */
 export const mark = (size = 28) =>
-  `<svg aria-hidden="true" width="${size}" height="${size * .9}" viewBox="0 0 40 36" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M20 2L38 33H2z" stroke="var(--mark, #5b6bff)" stroke-width="2.6"/><g stroke="currentColor" stroke-width="1.4"><path d="M20 9.500L32 30H8z"/><path d="M16 16.400L24 30M12 23.200L16 30M24 16.400L16 30M28 23.200L24 30"/></g></svg>`
+  `<svg aria-hidden="true" width="${size}" height="${size * .9}" viewBox="0 0 40 36" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M20 2L38 33H2z" stroke="var(--mark, #5b86ff)" stroke-width="2.6"/><g stroke="currentColor" stroke-width="1.4"><path d="M20 9.500L32 30H8z"/><path d="M16 16.400L24 30M12 23.200L16 30M24 16.400L16 30M28 23.200L24 30"/></g></svg>`
 export const logo = (size = 26) => `<span class="logo" dir="ltr" role="img" aria-label="Malki Gym"><span>MALKI</span>${mark(size)}<span>GYM</span></span>`

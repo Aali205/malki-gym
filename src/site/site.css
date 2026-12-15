@@ -18,7 +18,7 @@ h3 { font-size: 1.3rem; font-weight: 600 }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.1rem; padding: 0 1.5rem; border-radius: 15px; background: var(--blue); color: #fff; font: 600 1rem var(--head); white-space: nowrap; transition: background .25s, transform .25s var(--out), box-shadow .25s }
-.btn:hover { background: #5160ff; box-shadow: 0 10px 34px -10px rgba(59, 77, 255, .85) }
+.btn:hover { background: #3563f0; box-shadow: 0 10px 34px -10px rgba(31, 85, 255, .85) }
 .btn:active { transform: scale(.97) }
 .btn.sm { min-height: 2.75rem; padding: 0 1.15rem; font-size: .95rem; border-radius: 13px }
 .btn.lg { min-height: 3.75rem; padding: 0 1.9rem; font-size: 1.12rem; border-radius: 17px }
@@ -41,8 +41,8 @@ h3 { font-size: 1.3rem; font-weight: 600 }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .intro-sign { position: absolute; inset-inline: 0; top: calc(var(--ground, 62vh) + clamp(.6rem, 2.5vh, 2rem)); display: grid; justify-items: center; gap: .2rem }
 .intro-name { width: min(82vw, 60vh, 560px); overflow: visible }
-.name-fill { opacity: 0; fill: #eef1ff; filter: drop-shadow(0 0 14px #4d5eff) drop-shadow(0 0 60px #3b4dff) drop-shadow(0 0 150px #2b3cff) }
-.name-line path { fill: none; stroke: #93a2ff; stroke-width: 26; stroke-linejoin: round; stroke-linecap: round }
+.name-fill { opacity: 0; fill: #eef3ff; filter: drop-shadow(0 0 14px #3f6dff) drop-shadow(0 0 60px #1f4fe0) drop-shadow(0 0 150px #1f55ff) }
+.name-line path { fill: none; stroke: #8fb0ff; stroke-width: 26; stroke-linejoin: round; stroke-linecap: round }
 .intro-latin { font: 500 clamp(.95rem, 1.6vw, 1.3rem) var(--head); letter-spacing: .42em; padding-inline-start: .42em; color: var(--sky); opacity: 0 }
 .intro-skip { position: absolute; bottom: max(1.6rem, env(safe-area-inset-bottom)); inset-inline-start: clamp(1.15rem, 4vw, 4rem); color: var(--mute-d); min-height: 2.75rem; font-weight: 600 }
 .intro-skip:hover { color: #fff }
@@ -103,7 +103,7 @@ h1 { font-size: clamp(2.7rem, 6.2vw, 6rem); font-weight: 700; line-height: 1.22;
 .lift button::before { content: ''; width: 1.1rem; height: 1rem; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .45; transition: opacity .3s, background .3s, scale .4s var(--out) }
 .lift button:hover { color: #fff }
 .lift button[aria-current=true] { color: #fff }
-.lift button[aria-current=true]::before { background: #5b6bff; opacity: 1; scale: 1.35 }
+.lift button[aria-current=true]::before { background: #5b86ff; opacity: 1; scale: 1.35 }
 .wipe { --a: 110; --w: 0; position: absolute; inset: 0; background: var(--ice); clip-path: polygon(50% calc(var(--a) * 1%), calc(50% + var(--w) * 1%) 101%, calc(50% - var(--w) * 1%) 101%); visibility: hidden }
 
 /* ── timetable ── */
@@ -141,15 +141,15 @@ h1 { font-size: clamp(2.7rem, 6.2vw, 6rem); font-weight: 700; line-height: 1.22;
 .bikes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center }
 .bikes-copy { display: grid; gap: 1.4rem; justify-items: start }
 .studio { --tilt: 0; perspective: 1400px }
-.room { position: relative; border-radius: 34px; padding: clamp(1rem, 2.4vw, 2rem) clamp(.5rem, 2vw, 1.6rem) clamp(1.2rem, 2.4vw, 2rem); background: radial-gradient(80% 55% at 50% 0, rgba(59, 77, 255, .42), transparent), var(--steel-9); box-shadow: inset 0 0 0 1px var(--line-d); transform: rotateX(calc(var(--tilt) * 1deg)) scale(calc(1 - var(--tilt) * .004)); transform-origin: 50% 100% }
-.coach-spot { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 11rem; margin: 0 auto 1.6rem; height: 3rem; border-radius: 15px; color: var(--sky); font-weight: 600; background: rgba(143, 195, 218, .14); box-shadow: inset 0 0 0 1px rgba(143, 195, 218, .5), 0 0 60px rgba(59, 77, 255, .8) }
+.room { position: relative; border-radius: 34px; padding: clamp(1rem, 2.4vw, 2rem) clamp(.5rem, 2vw, 1.6rem) clamp(1.2rem, 2.4vw, 2rem); background: radial-gradient(80% 55% at 50% 0, rgba(31, 85, 255, .42), transparent), var(--steel-9); box-shadow: inset 0 0 0 1px var(--line-d); transform: rotateX(calc(var(--tilt) * 1deg)) scale(calc(1 - var(--tilt) * .004)); transform-origin: 50% 100% }
+.coach-spot { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 11rem; margin: 0 auto 1.6rem; height: 3rem; border-radius: 15px; color: var(--sky); font-weight: 600; background: rgba(143, 195, 218, .14); box-shadow: inset 0 0 0 1px rgba(143, 195, 218, .5), 0 0 60px rgba(31, 85, 255, .8) }
 .row { display: flex; justify-content: center; gap: clamp(.25rem, .8vw, .7rem); margin-top: clamp(.5rem, 1vw, .9rem) }
 .bike { flex: 0 1 4.4rem; min-width: 0; aspect-ratio: .78; border-radius: 15px; display: grid; place-content: center; justify-items: center; gap: .1rem; font: 600 .92rem var(--head); color: var(--sky); background: rgba(143, 195, 218, .12); box-shadow: inset 0 0 0 1px rgba(143, 195, 218, .38); translate: 0 calc(var(--bend) * 1px); transition: background .25s, color .25s, scale .4s var(--out), box-shadow .3s }
 .bike svg { width: clamp(1.1rem, 2vw, 1.7rem); height: auto }
 .bike svg circle { transform-box: fill-box; transform-origin: center; stroke-dasharray: 3 1.4 }
 .bike:hover:not(:disabled) { background: rgba(143, 195, 218, .26) }
 .bike:disabled { color: #56657a; background: var(--steel-8); box-shadow: none; cursor: not-allowed }
-.bike[aria-pressed=true] { background: var(--blue); color: #fff; scale: 1.1; box-shadow: 0 0 0 4px rgba(59, 77, 255, .35), 0 0 60px rgba(59, 77, 255, .9) }
+.bike[aria-pressed=true] { background: var(--blue); color: #fff; scale: 1.1; box-shadow: 0 0 0 4px rgba(31, 85, 255, .35), 0 0 60px rgba(31, 85, 255, .9) }
 .bike[aria-pressed=true] circle { animation: spin .9s linear infinite }
 @keyframes spin { to { rotate: 360deg } }
 .key { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.6rem; color: var(--mute-d); font-size: .95rem }
@@ -211,7 +211,7 @@ label.tog { cursor: pointer; position: relative }
 .card-mid { padding: 1.5rem; display: grid; justify-items: center; gap: .9rem; position: relative }
 .card-mid svg.qr { width: 14.4rem; height: 14.4rem }
 .card-mid p { font-weight: 600; color: var(--mute-l) }
-.scan { position: absolute; top: 1.5rem; width: 14.4rem; height: 3px; background: var(--blue); box-shadow: 0 0 22px 5px rgba(59, 77, 255, .65); opacity: 0 }
+.scan { position: absolute; top: 1.5rem; width: 14.4rem; height: 3px; background: var(--blue); box-shadow: 0 0 22px 5px rgba(31, 85, 255, .65); opacity: 0 }
 .card-bot { display: flex; justify-content: space-between; border-top: 2px dashed #c9d8e2; padding: 1rem 1.6rem 1.2rem; line-height: 1.5 }
 .card-bot small { color: var(--mute-l); display: block }
 .card-bot b { font: 600 1.05rem var(--head) }
@@ -239,7 +239,7 @@ label.tog { cursor: pointer; position: relative }
 .hr i { display: block; border-radius: 6px 6px 0 0; background: #3a5a7c; transition: height .6s var(--out), background .3s; min-height: 2px }
 .hr small { height: 1.4rem; font-size: .82rem; color: var(--mute-d); text-align: center; white-space: nowrap }
 .hr:hover i, .hr:focus-visible i { background: var(--sky) }
-.hr.now i { background: #6474ff }
+.hr.now i { background: #4a7cff }
 .hr em { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--h) * (100% - 1.9rem) + 2.3rem); font: 600 .95rem var(--head); opacity: 0; transition: opacity .2s; white-space: nowrap; background: #fff; color: var(--ink); border-radius: 9px; padding: .1rem .6rem; pointer-events: none; z-index: 2 }
 .hr:hover em, .hr:focus-visible em, .hr.now em { opacity: 1 }
 .crowd:hover .hr.now:not(:hover) em { opacity: 0 }
@@ -272,7 +272,7 @@ dialog[open]::backdrop { animation: fade .3s }
 .bk .x { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 13px; background: var(--ice); flex: none }
 .bk label { display: grid; gap: .3rem; font-weight: 600 }
 .bk input, .bk select { height: 3.1rem; border-radius: 14px; border: 1.5px solid #c4d4df; padding: 0 1rem; background: #fff; width: 100% }
-.bk input:focus, .bk select:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(59, 77, 255, .16) }
+.bk input:focus, .bk select:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31, 85, 255, .16) }
 .bk .err { color: #b3261e; font-size: .92rem; font-weight: 500 }
 .bk [aria-invalid=true] { border-color: #b3261e }
 .bk .two { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem }

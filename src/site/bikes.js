@@ -18,7 +18,7 @@ export function bikes({ root, onBook, still }) {
     $('[data-studio]').innerHTML = `<div class="room"><div class="coach-spot">${icon('bk', 21)}الكابتن ${ride.coach}</div>` + BIKE_ROWS.map((len, r) => '<div class="row" dir="ltr">' + Array.from({ length: len }, (_, i) => {
       n++; const x = i - (len - 1) / 2
       return `<button type="button" class="bike" style="--bend:${(-x * x * 2.4).toFixed(1)}" data-n="${n}" data-row="${r}" ${taken.has(n) ? 'disabled' : ''} aria-pressed="false" aria-label="الدراجة ${n}${taken.has(n) ? '، محجوزة' : ''}">${icon('bk', 24)}${n}</button>`
-    }).join('') + '</div>').join('') + '<div class="key"><span><i style="background:rgba(143,195,218,.55)"></i>متاحة</span><span><i style="background:#33435a"></i>محجوزة</span><span><i style="background:#3b4dff"></i>اختيارك</span></div></div>'
+    }).join('') + '</div>').join('') + '<div class="key"><span><i style="background:rgba(143,195,218,.55)"></i>متاحة</span><span><i style="background:#33435a"></i>محجوزة</span><span><i style="background:#1f4fe0"></i>اختيارك</span></div></div>'
     pick = null; side()
     if (animate && !still) gsap.from('.bike', { opacity: 0, scale: 0.5, duration: 0.5, ease: 'back.out(1.6)', stagger: { each: 0.018, from: 'center' }, clearProps: 'transform,opacity,scale' })
   }

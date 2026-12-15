@@ -43,7 +43,7 @@ export function pass({ root, still }) {
   const $ = (s) => root.querySelector(s), LEFT = 18
   $('[data-pass]').innerHTML = `<div class="card">
     <div class="card-top"><svg class="lat"><defs><pattern id="lat" width="38" height="50" patternUnits="userSpaceOnUse"><path d="M0 0l38 50M38 0L0 50" stroke="#fff" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#lat)"/></svg>
-      <div><h3>سارة الأحمد</h3><p>اشتراك شهري، كل الأيام</p></div><div style="--mark:#2431d6">${mark(52)}</div></div>
+      <div><h3>سارة الأحمد</h3><p>اشتراك شهري، كل الأيام</p></div><div style="--mark:#1a44c2">${mark(52)}</div></div>
     <div class="card-mid">${qr('Malki Gym demo pass')}<span class="scan"></span><p data-hint>ضع الرمز أمام القارئ عند الباب</p></div>
     <div class="card-bot"><div><small>صالح حتى</small><b data-until>${fmt(addDays(LEFT))}</b></div><div><small>زيارات هذا الشهر</small><b data-count>11</b></div></div>
     <canvas class="frost" aria-hidden="true"></canvas><span class="net">${icon('ck', 18, 2.6)}<span>فُتح الباب بلا إنترنت</span></span></div>`
