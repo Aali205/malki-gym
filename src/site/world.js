@@ -165,6 +165,13 @@ export async function createWorld(canvas) {
   const ground = floor(groundGeo, 1); ground.position.y = 0.002
   const doorMat = floorMat.clone(), doors = [-1, 1].map((s) => { const d = floor(doorGeo, 1, doorMat); d.position.set((s * hole) / 2, 0.001, 0); d.userData.s = s; return d })
   top.add(ground, ...doors)
+  // The floor is see-through so its reflections show. An invisible plug just under it writes depth
+  // after the reflections (renderOrder 2.5), and everything below ground draws after the plug (see
+  // UNDER below), so from above the floors under ground only show through the open doors, never
+  // through the floor itself. Seen from below the plug is back-facing, so it hides nothing there.
+  const plugMat = new T.MeshBasicMaterial({ colorWrite: false })
+  const plug = (geo) => { const m = new T.Mesh(geo, plugMat); m.position.y = -0.012; m.renderOrder = 2.5; return m }
+  ground.add(plug(groundGeo)); doors.forEach((d) => d.add(plug(doorGeo)))
   const lip = new T.Group(); for (let i = 0; i < 4; i++) { const a = CORNERS[i], b = CORNERS[(i + 1) % 4]; lip.add(rod(V(a[0], -0.4, a[2]), V(b[0], -0.4, b[2]), 0.03, neonS)) } scene.add(lip)
 
   // ── the shaft ──
@@ -200,6 +207,8 @@ export async function createWorld(canvas) {
     shaft.add(f); scene.add(g)
     return { g, y, live: st.g, ghost: m.children[0], tick: st.tick, kick: 0, p: 0 }
   })
+  // UNDER: draw everything below ground after the plug (keeps each level's mask → reflection → floor order)
+  for (const o of [shaft, lip, ...levels.map((l) => l.g)]) o.traverse((m) => { if (m.isMesh) m.renderOrder += 3 })
 
   // dust in the light
   const N = low ? 180 : 420, pos = new Float32Array(N * 3)
